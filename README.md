@@ -75,6 +75,7 @@ ai_skills/
 ├── sql-data-cleanup/          # scripts SQL de dedupe/limpeza decididos por evidência
 ├── t3-code-acesso-remoto/     # T3 Code: serviço em background, desktop em outro home, acesso mobile via Tailscale (docs/)
 ├── t3-code-orquestracao/      # T3 Code por dentro da thread: delegar a outro provider, papéis do arquiteto, threads/worktree, clonar pelo nome
+├── tailscale-exit-node-subrede/ # Tailscale: exit node + subrota + ACL para alcançar a LAN do servidor; diagnóstico de DNS interno e timeouts
 ├── ui-ux-pro-max/             # base pesquisável de UI/UX: estilos, paletas, tipografia, padrões por stack (scripts Python) [UI UX Pro Max]
 ├── task-observer/             # observação de skills, sob demanda (/task-observer)
 ├── tdd-first/                 # TDD: primeiro movimento por tipo de operação, runner, evidência RED/GREEN
