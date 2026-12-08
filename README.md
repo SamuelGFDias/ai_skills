@@ -29,6 +29,7 @@ ai_skills/
 │   ├── pass-gopass/arquivos.md# pass/gopass: cofre local GPG (+ runbook-linux.md)
 │   └── vault/arquivos.md      # HashiCorp Vault (KV v2): nomes de chaves, ExternalSecret/ArgoCD (+ runbook-linux.md)
 ├── THIRD_PARTY_NOTICES.md     # licenças das skills adaptadas de terceiros (ECC, Cloudflare; MIT)
+├── adequar-repo-opensource/   # deixar repo pronto para open source: docs, CI, release por tag, instaladores de uma linha
 ├── angular-developer/         # Angular: signals, forms, DI, rotas, SSR, testes (referências em references/) [ECC]
 ├── api-design/                # design de API REST: recursos, status, paginação, erros, versionamento [ECC]
 ├── architecture-decision-records/ # ADRs numerados em docs/adr/ [ECC]
