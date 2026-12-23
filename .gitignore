@@ -1,0 +1,12 @@
+bin/node_modules/
+atividade-factory/tmp/
+__pycache__/
+*.pyc
+.serena/
+arquiteto/cli/*/models.local.json
+# relatório de falha traz prompt, resposta e sessão; o repo é público, então fica só na máquina
+arquiteto/reports/falhas/*
+!arquiteto/reports/falhas/.gitkeep
+# cadastros com nome de organização, projeto ou endereço de servidor: mesmo motivo
+azuredevops-api/config/projects.json
+keycloak-api/realms/
