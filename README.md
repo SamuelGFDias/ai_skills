@@ -151,9 +151,9 @@ depois.
 O `**Tipo:**` do `SKILL.md` diz para quem a skill foi escrita, e não quem pode ver: `internal` supõe as
 ferramentas e convenções do dono; `open-source` é procedimento genérico.
 
-O repo não tem licença própria. Qualquer pessoa pode ver o conteúdo, fazer fork no GitHub e instalar as skills para uso
-próprio. Copiar, adaptar ou redistribuir em outro lugar o que é original daqui depende de autorização do dono. O que veio
-de terceiros segue a licença de origem: `THIRD_PARTY_NOTICES.md`.
+O conteúdo original deste repositório usa a licença MIT ([LICENSE](LICENSE)): pode ser usado, copiado, adaptado e
+redistribuído, mantendo o aviso de copyright. O que veio de terceiros segue a licença de origem:
+`THIRD_PARTY_NOTICES.md`.
 
 ## Convenções ao criar/editar skills
 
