@@ -47,5 +47,5 @@ Mesmo local, nunca colocar segredo, token ou dado sensível em solicitação/res
 2. Considerar só as causas `modelo` e `esforço`; as demais são problema de prompt/contexto/ambiente.
 3. Papel com incidência recorrente de `modelo`/`esforço` → subir um nível (esforço primeiro, depois modelo).
 4. Papel sem falhas relevantes por um mês em nível alto → candidato a descer um nível para economizar.
-5. Registrar a decisão no topo de `reports/decisoes.md` (data, papel, de → para, base da decisão). Este arquivo é
-   público: a base é a contagem de falhas por causa, sem nome de projeto, sessão nem trecho de prompt.
+5. Registrar a decisão (data, papel, de → para, base da decisão) fora deste repositório, que é público: num arquivo local ou
+   no repositório privado de skills, se houver.

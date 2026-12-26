@@ -213,7 +213,7 @@ em `~/.config/ai/skills-global.conf` (por máquina, fora do repo). Use `--list` 
 ## Regras ao criar/editar skills
 
 1. Frontmatter obrigatório: `name` (kebab-case) + `description` (com gatilhos de ativação).
-2. Primeira linha do corpo: `**Tipo:** internal` (supõe as ferramentas e convenções do dono) ou
+2. Primeira linha do corpo: `**Tipo:** internal` (segue as convenções de trabalho do dono, sem depender de nada privado) ou
    `**Tipo:** open-source` (procedimento genérico). Os dois ficam públicos: o tipo não libera dado.
 3. Seção "Quando executar" — quando o agente deve carregar esta skill.
 4. `SKILL.md` enxuto (legível em uma passada). Código/detalhe longo → `docs/` referenciado por caminho.
@@ -233,7 +233,9 @@ em `~/.config/ai/skills-global.conf` (por máquina, fora do repo). Use `--list` 
    local fora do repo (ex.: `~/.config/ai/refs.env`), e não em `providers/`, que é igualmente público. O
    `validate-skills.sh` recusa pasta pessoal, `op://` real e nome de tailnet em qualquer arquivo de texto; hostname, IP e
    nome de pessoa, empresa ou projeto só a leitura pega.
-9. **Skill que só serve a uma máquina, a um cliente ou a um projeto não entra aqui.** Ela fica no repositório do
+9. **Aqui só entra conhecimento geral ou ferramenta pública usada de forma genérica.** Skill de ferramenta criada pelo dono,
+   ou do ambiente dele, fica num repositório privado de skills, com instalador próprio. Skill que só serve a um cliente ou a
+   um projeto fica no repositório do
    projeto, com um link em `~/.claude/skills/<nome>`, ou numa pasta de verdade nesse diretório. Use um nome que não
    exista neste repo: com nome repetido, o sync instala a daqui e guarda a sua em `~/.claude/skills-reserva/`.
 10. **O que veio de fora entra com a origem.** Vale para skill, trecho de texto, script, dado, ícone e foto. No topo do

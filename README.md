@@ -24,10 +24,6 @@ No macOS, o instalador roda no bash que vem no sistema (3.2), mas os comandos de
 Skill ou agente seu com o mesmo nome de um daqui não é apagado: vai para `skills-reserva/` ou `agents-reserva/`, ao lado da
 pasta de origem, e a versão daqui entra no lugar. O `--dry-run` avisa antes.
 
-Algumas skills dependem de uma ferramenta que está em repositório privado e não funcionam sem ela:
-`home-assistant` (`hactl`), `dns-bloqueio` (`agh`), `roteador-mercusys` (`mercusysctl`),
-`registrobr-dns` (`regbr`) e `ramguard`.
-
 ## Estrutura
 
 ```text
@@ -60,7 +56,6 @@ ai_skills/
 ├── arquiteto/                 # orquestração híbrida: executa direto o pequeno, delega a subagentes quando paga
 │                              # (claude/kilo/codex/gemini/antigravity/opencode)
 ├── atividade-factory/         # commits → issues por funcionalidade (GitLab)
-├── audit-log/                 # biblioteca AuditLog (NuGet)
 ├── azuredevops-api/            # work items + export de wiki Azure DevOps (CLI ado)
 ├── backend-wiki-skills/       # roteador das skills de backend .NET
 ├── bash-scripting-pitfalls/   # armadilhas de bash (source, set -e)
@@ -76,7 +71,6 @@ ai_skills/
 ├── decisoes-com-usuario/      # decisões do usuário via grilling + AskUserQuestion (ou equivalente do agente)
 ├── dependency-upgrade-spike/  # decidir upgrade de dependência sem confiar no changelog
 ├── design-taste-frontend/     # tasteskill: kit anti-slop para sites de empresa (assets, dealers, verificador e gate em Chrome) [taste-skill]
-├── dns-bloqueio/              # DNS da casa com bloqueio de anúncios (AdGuard Home + HaGeZi) pelo CLI agh: liberar, bloquear, log, diagnóstico
 ├── dotnet-backend-architecture/  # padrão arquitetural .NET backend
 ├── dotnet-patterns/           # idioma C#/.NET: DI, async, nulabilidade, convenções [ECC]
 ├── dotnet-project-rename/     # renomear projeto .NET sem quebrar o build
@@ -85,17 +79,12 @@ ai_skills/
 ├── hangfire-setup/            # Hangfire: abstrações + implementação (código em docs/)
 ├── headroom/                  # headroom (proxy de contexto)
 ├── healthcare-phi-compliance/ # padrões técnicos de proteção de dado de saúde [ECC]
-├── home-assistant/            # Home Assistant pelo CLI hactl: luzes, ar, painéis, cartões de terceiros, ajudantes, Energia, HTTP/PWA, backup
 ├── instalacao-appimage-linux/ # instalar AppImage (ícone, atalho, dock GNOME) + scripts/install.sh
 ├── issue-factory/             # workflow genérico de issues (+ providers/github)
 ├── kde-plasma-widgets/        # widgets e itens de painel do Plasma 6 (QML): modelo, scripts e armadilhas
 ├── keycloak-api/              # Admin REST API Keycloak (CLI kc)
 ├── lgpd/                      # LGPD na prática de desenvolvimento: dado de saúde, logs, retenção, incidente
 ├── nuget-factory/             # workflow genérico de pacotes NuGet (+ providers/nexus)
-├── portfolio-conteudo/       # conteúdo de site de portfolio por API: projetos, textos, imagens, com backup (CLI portfolio.sh)
-├── ramguard/                  # operação do ramguard (encerra processo pesado com RAM alta)
-├── registrobr-dns/            # domínios .br do Registro.br: zona DNS, NS, expiração (CLI regbr)
-├── roteador-mercusys/         # roteador Mercusys pelo CLI mercusysctl: reservas DHCP, get/set/op de qualquer campo, backup, mapeamento
 ├── replatforms/               # migração Delphi 7 → .NET + Angular (prompt em docs/)
 ├── search-first/              # pesquisar fora antes de construir: relatório com fontes [shimo4228]
 ├── security-audit/            # auditoria de segurança white-box com verificação independente e relatório [Cloudflare]
@@ -145,11 +134,12 @@ depois.
   valor.
 - **Não entra:** segredo; dado de uma máquina (host, IP, usuário, caminho pessoal); nome de pessoa, empresa,
   cliente ou projeto interno; prompt, resposta ou id de sessão. A regra completa é a 8 do `AGENTS.md`.
+- **Fica em outro repositório, privado:** skill de ferramenta própria do dono ou do ambiente dele.
 - **Fica só na máquina:** a configuração local (`~/.config/ai/`) e o que está no `.gitignore`, como os
   relatórios de `arquiteto/reports/falhas/`, os apelidos do `azuredevops-api` e os realms do `keycloak-api`.
 
-O `**Tipo:**` do `SKILL.md` diz para quem a skill foi escrita, e não quem pode ver: `internal` supõe as
-ferramentas e convenções do dono; `open-source` é procedimento genérico.
+O `**Tipo:**` do `SKILL.md` diz para quem a skill foi escrita, e não quem pode ver: `internal` segue as
+convenções de trabalho do dono, mas não depende de nada privado; `open-source` é procedimento genérico.
 
 O conteúdo original deste repositório usa a licença MIT ([LICENSE](LICENSE)): pode ser usado, copiado, adaptado e
 redistribuído, mantendo o aviso de copyright. O que veio de terceiros segue a licença de origem:
